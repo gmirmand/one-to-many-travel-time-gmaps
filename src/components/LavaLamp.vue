@@ -1,41 +1,51 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { makeLava } from '../lava';
 
-// La lampe de getget.space, en fond. Elle tourne doucement au repos et chauffe
-// pendant que Google calcule les trajets : la cire rougit et monte plus franchement.
+// La lampe de getget.space, en fond, avec l'identité de loin. (couleurs et récipient tirés du nom).
+// Elle tourne doucement au repos et chauffe pendant que Google calcule les trajets : la cire monte plus franchement.
 const props = defineProps<{ hot: boolean }>();
 const cv = ref<HTMLCanvasElement | null>(null);
 const noGl = ref(false);
+// sans WebGL (ou sans getget.space), une tache floue aux couleurs de la lampe
+const blur = ref<Record<string, string>>({ '--c0': '#5e44d8', '--c1': '#b23c86', '--c2': '#c4622f' });
 let cleanup = () => {};
+let gone = false;
 
-onMounted(() => {
+// Le moteur est commun à tous les outils de getget.space : on le charge depuis getget.space,
+// pour qu'une amélioration de la lampe arrive ici sans redéployer l'appli.
+const loadLampe = () => new Promise<GetgetLampe | null>((done) => {
+  if (window.GetgetLampe) { done(window.GetgetLampe); return; }
+  const s = document.createElement('script');
+  s.src = 'https://getget.space/lampe.js';
+  s.async = true;
+  s.onload = () => done(window.GetgetLampe || null);
+  s.onerror = () => done(null);
+  document.head.appendChild(s);
+});
+
+onMounted(async () => {
+  const L = await loadLampe();
+  if (gone) return;
+  if (L) {
+    const pal = L.identity('loin', false).pal.map((c) => 'rgb(' + c.map((v) => Math.round(v * 255)).join(' ') + ')');
+    blur.value = { '--c0': pal[1], '--c1': pal[2], '--c2': pal[3] };
+  }
   const canvas = cv.value!;
-  const eng = makeLava(canvas);
-  if (!eng) { noGl.value = true; return; }
+  const eng = L && L.makeLava(canvas, L.identity('loin'));
+  if (!L || !eng) { noGl.value = true; return; }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const ctrl = { gx: 0, gy: 0, hover: false, mx: 0, my: 0, sv: 0, heat: props.hot ? 1.4 : 0.85 };
-  let pace = props.hot ? 1.1 : 0.8;
+  let pace = props.hot ? 1.1 : 0.8, k = 1;
   const W = () => document.documentElement.clientWidth;
   const H = () => window.innerHeight;
-  const small = () => W() < 760;
   // en plein écran sur téléphone, le haut de l'écran est occupé par l'encoche : la lampe descend d'autant
   const probe = document.createElement('div');
   probe.style.cssText = 'position:fixed;top:0;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';
   document.body.appendChild(probe);
-  const safeTop = () => probe.offsetHeight;
-  const scale = () => (small() ? 0.4 : Math.max(0.5, Math.min(0.95, W() / 1320, H() / 880)));
-  // Sur ordinateur, la lampe occupe la droite et laisse la liste à gauche ;
-  // sur téléphone, elle coiffe le haut de l'écran et s'en va quand on descend.
+  // placement commun à getget.space : à droite et centrée sur ordinateur, en haut derrière le titre sur téléphone
   const aim = (t: number) => {
-    const w = W(), h = H();
-    if (small()) {
-      ctrl.gx = w - 78 + Math.sin(t * 0.05) * 10;
-      ctrl.gy = 112 + safeTop() - Math.min(scrollY * 0.5, 260);
-    } else {
-      ctrl.gx = (w >= 1100 ? Math.min(w * 0.8, w / 2 + 540) : w * 0.82) + Math.sin(t * 0.05) * 40 * scale();
-      ctrl.gy = h * 0.46 + Math.cos(t * 0.037) * 16 - Math.min(scrollY * 0.18, h * 0.2);
-    }
+    const p = L.layout(W(), H(), eng.identity(), { t, sy: scrollY, top: probe.offsetHeight });
+    ctrl.gx = p.gx; ctrl.gy = p.gy; k = p.k;
   };
   let lastSy = scrollY, sv = 0;
   const t0 = performance.now();
@@ -49,17 +59,17 @@ onMounted(() => {
     if (dt > 0) sv += (Math.max(-4000, Math.min(4000, (sy - lastSy) / dt)) - sv) * Math.min(1, dt * 8);
     lastSy = sy;
     ctrl.sv = Math.abs(sv) < 2 ? 0 : sv;
-    const k = Math.min(1, dt * 0.8);
-    ctrl.heat += ((props.hot ? 1.4 : 0.85) - ctrl.heat) * k;
-    pace += ((props.hot ? 1.1 : 0.8) - pace) * k;
+    const a = Math.min(1, dt * 0.8);
+    ctrl.heat += ((props.hot ? 1.4 : 0.85) - ctrl.heat) * a;
+    pace += ((props.hot ? 1.1 : 0.8) - pace) * a;
     aim((now - t0) / 1000);
     eng.step(dt * pace, ctrl);
-    eng.draw(W(), H(), scale());
+    eng.draw(W(), H(), k);
   };
   const loop = (now: number) => { frame(now); raf = requestAnimationFrame(loop); };
   const start = () => { if (!raf && !reduce.matches && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  const still = () => { stop(); eng.draw(W(), H(), scale()); };
+  const still = () => { stop(); aim(0); eng.draw(W(), H(), k); };
   const onReduce = () => (reduce.matches ? still() : start());
   const onResize = () => { if (!raf) still(); };
   const onVis = () => (document.hidden ? stop() : start());
@@ -79,11 +89,11 @@ onMounted(() => {
     document.removeEventListener('visibilitychange', onVis);
   };
 });
-onBeforeUnmount(() => cleanup());
+onBeforeUnmount(() => { gone = true; cleanup(); });
 </script>
 
 <template>
-  <div class="lamp" :class="{ nogl: noGl, hot }" aria-hidden="true">
+  <div class="lamp" :class="{ nogl: noGl, hot }" :style="blur" aria-hidden="true">
     <canvas ref="cv"></canvas>
     <div class="still"></div>
   </div>
@@ -93,7 +103,7 @@ onBeforeUnmount(() => cleanup());
 .lamp { position: fixed; inset: 0; z-index: 0; pointer-events: none; animation: fade 2s ease-out .1s both; }
 .lamp canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 1.2s ease; }
 :global(body.scrolled) .lamp canvas { opacity: .72; }
-.still { position: absolute; right: 6vw; top: 40vh; width: 360px; height: 400px; transform: translateY(-50%); background: radial-gradient(closest-side at 45% 30%, #5e44d8, transparent), radial-gradient(closest-side at 60% 70%, #b23c86, transparent), radial-gradient(closest-side at 40% 85%, #c4622f, transparent 80%); filter: blur(30px); opacity: .8; display: none; }
+.still { position: absolute; right: max(4vw, 40px); top: 50vh; width: 420px; height: 460px; transform: translateY(-50%); background: radial-gradient(closest-side at 45% 30%, var(--c0), transparent), radial-gradient(closest-side at 60% 70%, var(--c1), transparent), radial-gradient(closest-side at 40% 85%, var(--c2), transparent 80%); filter: blur(30px); opacity: .8; display: none; }
 .nogl .still { display: block; }
-@media (max-width: 759px) { .still { right: -60px; top: 120px; width: 260px; height: 280px; } }
+@media (max-width: 759px) { .still { right: -40px; top: 150px; width: 280px; height: 300px; transform: none; } }
 </style>

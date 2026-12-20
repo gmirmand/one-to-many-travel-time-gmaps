@@ -68,3 +68,6 @@ textarea.input { resize: vertical; min-height: 76px; }
 .pac-item-query { color: var(--ink); font-size: 15px; padding-right: 6px; }
 .pac-matched { font-weight: 700; }
 .pac-icon { filter: invert(1) opacity(.5); }
+
+/* Si Google refuse la clé, il hérisse les champs de points d'exclamation : on garde nos champs sobres et notre message */
+input.gm-err-autocomplete { background-image: none !important; padding-left: 0 !important; }
