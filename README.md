@@ -1,27 +1,34 @@
-# One-to-Many Travel Time Calculator with Google Maps
+# loin.
 
-Salut les croustipotes! Comment ça va? Alors, aujourd'hui, j'ai quelque chose d'assez cool à partager. C'est une petite idée qui m'est venue pendant ma recherche d'un nouvel appart... Intrigués? Allez, je me lance!
+Temps de trajet depuis une adresse vers les lieux où l'on va souvent, à pied, à vélo, en transports et en voiture. Pratique pour juger un appartement avant de le visiter.
 
-## À quoi ça sert?
+En ligne : **https://loin.getget.space** (anciennement traveltime.getget.space, qui redirige ici et emporte les adresses enregistrées).
 
-Vous savez ces moments où vous cherchez un nouvel appartement, et vous voulez vérifier rapidement si l'endroit est bien situé par rapport à tous vos points d'intérêt habituels (travail, école, gym, pub préféré...) ? C'est un peu embêtant de faire tout ça à la main, non?
+L'ancienne version (Vue 2023 + Tailwind) est gardée sur la branche `ancienne-version`.
 
-Et bien, devinez quoi! J'ai trouvé la solution parfaite : le "One-to-Many Travel Time Calculator with Google Maps" (ouais, je sais, c'est un nom qui en jette). Je rentre simplement l'adresse potentielle de mon futur chez-moi, j'ajoute toutes les adresses que je veux comparer, et tadaa! Il calcule le temps de trajet pour chaque adresse, en fonction du mode de transport que je choisis (à pied, en voiture, ou en transports en commun). C'est pas mal, hein?
+## Fonctionnement
 
-## Comment l'installer?
+- Vue 3 + Vite + TypeScript, sans serveur : tout se passe dans le navigateur.
+- Google Maps JavaScript API : saisie d'adresse (Places Autocomplete) et temps de trajet (Distance Matrix), une requête par mode pour tous les lieux d'un coup.
+- Le départ, les lieux, les départs récents et les trajets déjà calculés (30 jours) sont gardés dans le navigateur (`localStorage`, clé `loin`).
+- Chaque temps ouvre l'itinéraire correspondant dans Google Maps.
+- `#import=<base64url>` (JSON `{ from, to }`) ajoute des adresses : c'est ce qu'envoie la page de redirection de traveltime.
+- La lampe à lave est celle de getget.space (`src/lava.ts`) ; elle chauffe pendant les calculs.
 
-Alors, pour commencer, il faut cloner ce dépôt, et puis exécuter `npm install` pour installer toutes les dépendances nécessaires. Ensuite, il faut créer un fichier `.env.local` à la racine du projet, et y mettre votre clé d'API Google Maps, comme ça : `VITE_APP_GOOGLE_API_KEY=votre-clé-ici`. Après ça, vous pouvez lancer l'appli avec `npm run dev` et voilà, vous êtes prêts à calculer des temps de trajet!
+## Clé Google Maps
 
-## Contributions
+À mettre dans `.env.local` (jamais dans le dépôt) :
 
-Si jamais vous avez une idée brillante pour améliorer cette petite application, ou si vous trouvez un vilain bug, n'hésitez surtout pas à ouvrir une issue ou à faire une pull request. On est là pour passer un bon moment, alors restons sympas et respectueux!
+```
+VITE_GOOGLE_API_KEY=...
+```
 
-Et juste pour être clair, même si je suis un giga boss (tkt, je sais), je dois avouer que je n'ai pas fait tout ça tout seul. J'ai eu l'aide de mon pote ChatGPT de chez OpenAI. Merci à eux!
+La clé est limitée par adresse (référent HTTP) dans la console Google Cloud : `loin.getget.space` doit y figurer. En local, ajouter `http://localhost:5173/*` le temps du développement.
 
-Allez, c'est tout pour le moment. Amusez-vous bien avec cette appli, et à la prochaine pour de nouvelles aventures codées!
+## Commandes
 
-## Licence
-
-MIT
-
-Tchao les croustipotes, à plus dans l'bus!
+```sh
+npm install
+npm run dev      # développement
+npm run deploy   # build + Cloudflare Pages (projet getget-loin, domaine loin.getget.space)
+```

@@ -1,22 +1,22 @@
 {
-  "name": "one-to-many-travel",
+  "name": "loin",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name getget-loin --branch main"
   },
   "dependencies": {
-    "pinia": "^2.1.4",
-    "vue": "^3.3.4"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^4.2.3",
-    "autoprefixer": "^10.4.14",
-    "postcss": "^8.4.25",
-    "tailwindcss": "^3.3.2",
-    "vite": "^4.4.0"
+    "@types/google.maps": "^3.58.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "^6.0.3",
+    "vite": "^6.4.6",
+    "vue-tsc": "^3.4.3"
   }
 }
