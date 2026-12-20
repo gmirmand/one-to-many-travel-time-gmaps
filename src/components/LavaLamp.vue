@@ -102,7 +102,7 @@ onBeforeUnmount(() => { gone = true; cleanup(); });
 <style scoped>
 .lamp { position: fixed; inset: 0; z-index: 0; pointer-events: none; animation: fade 2s ease-out .1s both; }
 .lamp canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 1.2s ease; }
-:global(body.scrolled) .lamp canvas { opacity: .72; }
+:global(body.scrolled .lamp canvas) { opacity: .72; }
 .still { position: absolute; right: max(4vw, 40px); top: 50vh; width: 420px; height: 460px; transform: translateY(-50%); background: radial-gradient(closest-side at 45% 30%, var(--c0), transparent), radial-gradient(closest-side at 60% 70%, var(--c1), transparent), radial-gradient(closest-side at 40% 85%, var(--c2), transparent 80%); filter: blur(30px); opacity: .8; display: none; }
 .nogl .still { display: block; }
 @media (max-width: 759px) { .still { right: -40px; top: 150px; width: 280px; height: 300px; transform: none; } }
