@@ -16,7 +16,7 @@ let gone = false;
 const loadLampe = () => new Promise<GetgetLampe | null>((done) => {
   if (window.GetgetLampe) { done(window.GetgetLampe); return; }
   const s = document.createElement('script');
-  s.src = 'https://getget.space/lampe.js';
+  s.src = 'https://getget.space/lampe.js?t=' + Math.floor(Date.now() / 3e5); // nouvelle adresse toutes les 5 min : jamais plus vieux en cache
   s.async = true;
   s.onload = () => done(window.GetgetLampe || null);
   s.onerror = () => done(null);
