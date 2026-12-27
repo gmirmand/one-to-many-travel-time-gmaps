@@ -12,6 +12,7 @@ Comparer des temps de trajet depuis une adresse. Vue 3, Vite, TypeScript, sans s
 Ces règles valent pour tous les sites de getget.space. La version de référence est le `CLAUDE.md` du dépôt gmirmand/getget.space.
 
 - Une nouvelle règle commune, ou un changement, passe d'abord par la conversation « Normes » du projet Claude, qui la reporte partout.
+- « Less is more » : la solution la plus simple d'abord. Pas de système, de service ni de réglage en plus sans besoin réel.
 
 ### Produit
 - Nom : 4 lettres au plus devant `.getget.space`, affiché avec un point (« prio. »). Les archives gardent le leur.
@@ -21,6 +22,8 @@ Ces règles valent pour tous les sites de getget.space. La version de référenc
 - Lampe à lave : toujours https://getget.space/lampe.js, jamais recopiée. Polices Funnel hébergées par nous.
 - Manifeste : `name` et `short_name` « nom. », `lang` fr, couleurs `#0d0c11`, icônes 192, 512 et maskable-512.
 - Pas de compte sans besoin. S'il en faut un : Discord, avec `/auth/discord` et `/auth/deconnexion`.
+- Notifications : chaque site envoie les siennes, sans système commun, et jamais par message Discord.
+  Exception : les demandes d'accès (id.) et d'envoi (send., drop.) arrivent à Getget par getget.space.
 
 ### Code
 - Commentaire en tête de fichier : le rôle et la raison des choix.
