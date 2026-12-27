@@ -71,7 +71,7 @@ const pickTo = (s: Spot) => addTo(s);
 </template>
 
 <style scoped>
-.wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: max(36px, calc(env(safe-area-inset-top) + 16px)) max(28px, env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); display: grid; gap: 40px; }
+.wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: max(36px, calc(var(--heure) + 16px)) max(28px, env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); display: grid; gap: 40px; }
 .mark { width: max-content; font: 800 72px/1 'Funnel Display', 'Funnel Sans', system-ui, sans-serif; letter-spacing: -.035em; text-decoration: none; animation: rise .8s var(--out) both; }
 .from { display: grid; gap: 8px; animation: rise .8s .1s var(--out) both; }
 .sub { color: var(--faint); font-size: 15px; }

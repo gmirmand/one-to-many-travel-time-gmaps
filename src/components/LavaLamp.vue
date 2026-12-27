@@ -33,8 +33,9 @@ onMounted(async () => {
   const canvas = cv.value!;
   const eng = L && L.makeLava(canvas, L.identity('loin'));
   if (!L || !eng) { noGl.value = true; return; }
+  // mouvement réduit : la cire coule lentement, sans réaction au défilement et sans grain qui scintille
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const ctrl = { gx: 0, gy: 0, hover: false, mx: 0, my: 0, sv: 0, heat: props.hot ? 1.4 : 0.85 };
+  const ctrl = { gx: 0, gy: 0, hover: false, mx: 0, my: 0, sv: 0, heat: props.hot ? 1.4 : 0.85, calme: reduce.matches };
   let pace = props.hot ? 1.1 : 0.8, k = 1;
   const W = () => document.documentElement.clientWidth;
   const H = () => window.innerHeight;
@@ -43,8 +44,9 @@ onMounted(async () => {
   probe.style.cssText = 'position:fixed;top:0;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';
   document.body.appendChild(probe);
   // placement commun à getget.space : à droite et centrée sur ordinateur, en haut derrière le titre sur téléphone
+  let suivi = scrollY;
   const aim = (t: number) => {
-    const p = L.layout(W(), H(), eng.identity(), { t, sy: scrollY, top: probe.offsetHeight });
+    const p = L.layout(W(), H(), eng.identity(), { t, sy: suivi, top: probe.offsetHeight });
     ctrl.gx = p.gx; ctrl.gy = p.gy; k = p.k;
   };
   let lastSy = scrollY, sv = 0;
@@ -58,32 +60,31 @@ onMounted(async () => {
     const sy = scrollY;
     if (dt > 0) sv += (Math.max(-4000, Math.min(4000, (sy - lastSy) / dt)) - sv) * Math.min(1, dt * 8);
     lastSy = sy;
-    ctrl.sv = Math.abs(sv) < 2 ? 0 : sv;
+    ctrl.calme = reduce.matches;
+    ctrl.sv = ctrl.calme || Math.abs(sv) < 2 ? 0 : sv;
+    suivi += (sy - suivi) * (ctrl.calme ? Math.min(1, dt * 1.5) : 1);
     const a = Math.min(1, dt * 0.8);
     ctrl.heat += ((props.hot ? 1.4 : 0.85) - ctrl.heat) * a;
     pace += ((props.hot ? 1.1 : 0.8) - pace) * a;
     aim((now - t0) / 1000);
-    eng.step(dt * pace, ctrl);
+    eng.step(dt * pace * (ctrl.calme ? L.LENT : 1), ctrl);
     eng.draw(W(), H(), k);
   };
   const loop = (now: number) => { frame(now); raf = requestAnimationFrame(loop); };
-  const start = () => { if (!raf && !reduce.matches && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  const start = () => { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
   const still = () => { stop(); aim(0); eng.draw(W(), H(), k); };
-  const onReduce = () => (reduce.matches ? still() : start());
   const onResize = () => { if (!raf) still(); };
   const onVis = () => (document.hidden ? stop() : start());
   const onScroll = () => document.body.classList.toggle('scrolled', scrollY > 120);
-  reduce.addEventListener('change', onReduce);
   addEventListener('resize', onResize);
   addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('visibilitychange', onVis);
   onScroll();
-  if (reduce.matches) still(); else start();
+  start();
   cleanup = () => {
     stop();
     probe.remove();
-    reduce.removeEventListener('change', onReduce);
     removeEventListener('resize', onResize);
     removeEventListener('scroll', onScroll);
     document.removeEventListener('visibilitychange', onVis);
