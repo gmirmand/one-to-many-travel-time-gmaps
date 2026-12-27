@@ -23,6 +23,9 @@ Ces règles valent pour tous les sites de getget.space. La version de référenc
 - Manifeste : `name` et `short_name` « nom. », `lang` fr, couleurs `#0d0c11`, icônes 192, 512 et maskable-512.
 - Haut de page : `:root{--heure:calc(1.25 * env(safe-area-inset-top, 0px))}`, et `var(--heure)` à la place de la zone seule
   dans les marges du haut et les éléments collés en haut. iOS floute sous l'heure quand le site est épinglé.
+- En-tête de page : `<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">` et
+  `<meta name="chrome" content="nointentdetection">`. Sinon Chrome sur iPhone transforme des textes en liens et les
+  efface dans un SVG. Sur un site existant : à ajouter avec la prochaine modification.
 - Pas de compte sans besoin. S'il en faut un : Discord, avec `/auth/discord` et `/auth/deconnexion`.
 - Notifications : chaque site envoie les siennes, sans système commun, et jamais par message Discord.
   Exception : les demandes d'accès (id.) et d'envoi (send., drop.) arrivent à Getget par getget.space.
