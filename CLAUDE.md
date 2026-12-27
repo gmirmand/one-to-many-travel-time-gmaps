@@ -1,0 +1,38 @@
+# loin.
+
+Comparer des temps de trajet depuis une adresse. Vue 3, Vite, TypeScript, sans serveur. Détails dans le `README.md`.
+
+## Dans ce dépôt
+- `npm run build` vérifie les types ; `npm run deploy` publie sur Pages (`getget-loin`).
+- La clé Google Maps est dans `.env.local`, jamais dans le dépôt. Limiter le nombre de requêtes : elles sont facturées.
+- Les adresses restent dans le navigateur (`localStorage`, clé `loin`). Garder les anciens liens `#import=` lisibles.
+
+## Règles communes à getget.space
+
+Ces règles valent pour tous les sites de getget.space. La version de référence est le `CLAUDE.md` du dépôt gmirmand/getget.space.
+
+### Produit
+- Nom : 4 lettres au plus devant `.getget.space`, affiché avec un point (« prio. »). Les archives gardent le leur.
+- Description : une seule phrase, un verbe et ce que fait l'outil, identique dans le hub, l'aperçu de lien et le manifeste.
+- Textes : concis, terre à terre, tutoiement, neutres en genre. Pas de phrase d'explication, de pied de page ni d'info-bulle au survol.
+- Icône accompagnée d'un mot court. État de chargement partout où l'on attend. Animations douces, `prefers-reduced-motion` respecté.
+- Lampe à lave : toujours https://getget.space/lampe.js, jamais recopiée. Polices Funnel hébergées par nous.
+- Manifeste : `name` et `short_name` « nom. », `lang` fr, couleurs `#0d0c11`, icônes 192, 512 et maskable-512.
+- Pas de compte sans besoin. S'il en faut un : Discord, avec `/auth/discord` et `/auth/deconnexion`.
+
+### Code
+- Commentaire en tête de fichier : le rôle et la raison des choix.
+- Noms en français, sans accent (tables, colonnes, fonctions, fichiers). Lignes de 120 caractères au plus, une instruction par ligne.
+- Erreur d'API : `{ "erreur": "message court en français" }`, avec le bon code HTTP. Réponses d'API en `no-store`.
+- Contrôler le format et la taille de chaque entrée, limiter par IP, recalculer côté serveur tout résultat envoyé.
+- D1 : `schema.sql` commenté et rejouable. Dates en INTEGER (millisecondes), nommées `cree_le`, `maj_le`, `expire_le`.
+- Session : cookie `__Host-`, HttpOnly, Secure, SameSite=Lax ; la base n'en garde que l'empreinte SHA-256.
+- En-têtes de page : `nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` (`no-referrer` si l'adresse contient un secret), `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `Permissions-Policy` fermée, CSP limitée au site, à https://getget.space et aux services réellement utilisés.
+- `localStorage` : clé au nom du site, ou « nom-chose ».
+- `npm test` pour tout Worker qui garde des données.
+- Le code plus ancien ne suit pas encore tout. Appliquer ces règles à ce qu'on écrit ; ne pas renommer une colonne, une clé ou une adresse existante sans migration.
+
+### Dépôt et mise en ligne
+- Le dépôt ne contient que ce qui tourne : ni maquette, ni brouillon, ni secret. Un secret est cité par son nom seulement.
+- Commits en français, « nom. : ce qui change ». `git fetch` et rebase avant de pousser.
+- Pousser ne met pas le site en ligne : la publication est une étape à part, après l'accord de Getget pour un changement visible.
