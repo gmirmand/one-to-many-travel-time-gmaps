@@ -13,7 +13,7 @@ L'ancienne version (Vue 2023 + Tailwind) est gardée sur la branche `ancienne-ve
 - Le départ, les lieux, les départs récents et les trajets déjà calculés (30 jours) sont gardés dans le navigateur (`localStorage`, clé `loin`).
 - Chaque temps ouvre l'itinéraire correspondant dans Google Maps.
 - `#import=<base64url>` (JSON `{ from, to }`) ajoute des adresses : c'est ce qu'envoie la page de redirection de traveltime.
-- La lampe à lave est celle de getget.space (`src/lava.ts`) ; elle chauffe pendant les calculs.
+- La lampe à lave est celle de getget.space (`https://getget.space/lampe.js`) ; elle chauffe pendant les calculs.
 
 ## Clé Google Maps
 
