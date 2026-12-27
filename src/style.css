@@ -60,6 +60,9 @@ textarea.input { resize: vertical; min-height: 76px; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
+/* Avec des trajets affichés, la lampe s'assombrit : leurs temps sont illisibles sur la cire claire */
+body:has(.rows .row) .lamp canvas, body:has(.rows .row) .lamp .still { opacity: .15; }
+
 /* Propositions d'adresses de Google, dans les tons de la page (le logo « powered by Google » reste visible) */
 .pac-container { margin-top: 6px; background: var(--plate); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, .55); font-family: 'Funnel Sans', system-ui, sans-serif; padding: 4px 0; overflow: hidden; }
 .pac-container::after { background-color: transparent; margin: 0 10px; }
