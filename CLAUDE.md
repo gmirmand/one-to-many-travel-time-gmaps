@@ -11,6 +11,8 @@ Comparer des temps de trajet depuis une adresse. Vue 3, Vite, TypeScript, sans s
 
 Ces règles valent pour tous les sites de getget.space. La version de référence est le `CLAUDE.md` du dépôt gmirmand/getget.space.
 
+- Une nouvelle règle commune, ou un changement, passe d'abord par la conversation « Normes » du projet Claude, qui la reporte partout.
+
 ### Produit
 - Nom : 4 lettres au plus devant `.getget.space`, affiché avec un point (« prio. »). Les archives gardent le leur.
 - Description : une seule phrase, un verbe et ce que fait l'outil, identique dans le hub, l'aperçu de lien et le manifeste.
