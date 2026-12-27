@@ -18,6 +18,7 @@
   --danger: #ff9b9b;
   --out: cubic-bezier(.25, 1, .5, 1);
   --spring: cubic-bezier(.3, 1.55, .5, 1);
+  --heure: calc(1.25 * env(safe-area-inset-top, 0px));
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -59,6 +60,10 @@ textarea.input { resize: vertical; min-height: 76px; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Site épinglé sur iPhone : iOS floute environ 30 px sous l'heure (WebKit 301994), le contenu commence plus bas.
+   Remplace la marge du haut de .wrap (App.vue) ; sans encoche, elle reste à 36 px. */
+#app .wrap { padding-top: max(36px, calc(var(--heure) + 16px)); }
 
 /* Avec des trajets affichés, la lampe s'assombrit : leurs temps sont illisibles sur la cire claire */
 body:has(.rows .row) .lamp canvas, body:has(.rows .row) .lamp .still { opacity: .15; }
