@@ -17,7 +17,7 @@ Ces règles valent pour tous les sites de getget.space. La version de référenc
 - Nom : 4 lettres au plus devant `.getget.space`, affiché avec un point (« prio. »). Les archives gardent le leur.
 - Description : une seule phrase, un verbe et ce que fait l'outil, identique dans le hub, l'aperçu de lien et le manifeste.
 - Textes : concis, terre à terre, tutoiement, neutres en genre. Pas de phrase d'explication, de pied de page ni d'info-bulle au survol.
-- Icône accompagnée d'un mot court. État de chargement partout où l'on attend. Animations douces, `prefers-reduced-motion` respecté.
+- Icône accompagnée d'un mot court. État de chargement partout où l'on attend. Animations douces. Avec `prefers-reduced-motion`, la cire ralentit sans se figer, et les gestes brusques disparaissent.
 - Lampe à lave : toujours https://getget.space/lampe.js, jamais recopiée. Polices Funnel hébergées par nous.
 - Manifeste : `name` et `short_name` « nom. », `lang` fr, couleurs `#0d0c11`, icônes 192, 512 et maskable-512.
 - Pas de compte sans besoin. S'il en faut un : Discord, avec `/auth/discord` et `/auth/deconnexion`.
@@ -30,6 +30,7 @@ Ces règles valent pour tous les sites de getget.space. La version de référenc
 - D1 : `schema.sql` commenté et rejouable. Dates en INTEGER (millisecondes), nommées `cree_le`, `maj_le`, `expire_le`.
 - Session : cookie `__Host-`, HttpOnly, Secure, SameSite=Lax ; la base n'en garde que l'empreinte SHA-256.
 - En-têtes de page : `nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` (`no-referrer` si l'adresse contient un secret), `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `Permissions-Policy` fermée, CSP limitée au site, à https://getget.space et aux services réellement utilisés.
+- Site public : la CSP laisse passer la mesure d'audience de Cloudflare (`script-src https://static.cloudflareinsights.com`, `connect-src https://cloudflareinsights.com`). Exceptions : les sites privés et prio., qui promet de ne rien mesurer.
 - `localStorage` : clé au nom du site, ou « nom-chose ».
 - `npm test` pour tout Worker qui garde des données.
 - Le code plus ancien ne suit pas encore tout. Appliquer ces règles à ce qu'on écrit ; ne pas renommer une colonne, une clé ou une adresse existante sans migration.
