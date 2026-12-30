@@ -20,6 +20,8 @@ Ces règles valent pour tous les sites de getget.space. La version de référenc
 - Textes : concis, terre à terre, tutoiement, neutres en genre. Pas de phrase d'explication, de pied de page ni d'info-bulle au survol.
 - Icône accompagnée d'un mot court. État de chargement partout où l'on attend. Animations douces. Avec `prefers-reduced-motion`, la cire ralentit sans se figer, et les gestes brusques disparaissent.
 - Lampe à lave : toujours https://getget.space/lampe.js, jamais recopiée. Polices Funnel hébergées par nous.
+- Couleurs d'une lampe : elles évoquent ce à quoi sert le site. Pour un nouveau site, regarder celles que donne son nom
+  et en choisir d'autres si elles ne collent pas. Les lampes existantes ne changent pas.
 - Icônes : épinglée, le mot joue avec la cire ; dans l'onglet, la cire seule. Couleurs de la lampe du site, formes
   irrégulières, grain, ni trait blanc ni pictogramme. Toutes produites par `commun/icones.py` (dépôt getget.space).
 - Manifeste : `name` et `short_name` « nom. », `lang` fr, couleurs `#0d0c11`, icônes 192, 512 et maskable-512.
