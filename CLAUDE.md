@@ -31,6 +31,8 @@ Ces règles valent pour tous les sites de getget.space. La version de référenc
   `<meta name="chrome" content="nointentdetection">`. Sinon Chrome sur iPhone transforme des textes en liens et les
   efface dans un SVG. Sur un site existant : à ajouter avec la prochaine modification.
 - Pas de compte sans besoin. S'il en faut un : Discord, avec `/auth/discord` et `/auth/deconnexion`.
+  Tout nouveau site passe par la connexion commune du hub (Worker `connexion`, getget.space/auth/discord), seule à
+  parler à Discord et à garder le secret. Le site garde ses comptes, sa session et ses droits. Décidé, en cours.
 - Notifications : chaque site envoie les siennes, sans système commun, et jamais par message Discord.
   Exception : les demandes d'accès (id.) et d'envoi (send., drop.) arrivent à Getget par getget.space.
 
